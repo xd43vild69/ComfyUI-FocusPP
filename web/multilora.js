@@ -432,6 +432,7 @@ app.registerExtension({
                         strengthHint: "",
                         resolution: "",
                         steps: "",
+                        images: "",
                         triggers: ""
                     };
                 };
@@ -661,8 +662,8 @@ app.registerExtension({
                     if (meta.strengthHint) {
                         html += `<div><span style="color:#94a3b8;">💡 Comportamiento:</span> <span style="color:#fcd34d;">${meta.strengthHint}</span></div>`;
                     }
-                    if (meta.resolution || meta.steps) {
-                        const extra = [meta.resolution ? `Res ${meta.resolution}` : "", meta.steps ? `${meta.steps} steps` : ""].filter(Boolean).join(" · ");
+                    if (meta.resolution || meta.steps || meta.images) {
+                        const extra = [meta.resolution ? `Res ${meta.resolution}` : "", meta.images ? `${meta.images} imgs` : "", meta.steps ? `${meta.steps} steps` : ""].filter(Boolean).join(" · ");
                         html += `<div><span style="color:#94a3b8;">📐 Dataset:</span> ${extra}</div>`;
                     }
                     if (meta.triggers) {

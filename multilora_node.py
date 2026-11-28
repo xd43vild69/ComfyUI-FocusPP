@@ -25,6 +25,7 @@ def inspect_safetensors_header(lora_path):
             "strengthHint": "",
             "resolution": "",
             "steps": "",
+            "images": "",
             "baseModel": "",
             "triggers": "",
             "summary": "Archivo no encontrado.",
@@ -49,6 +50,7 @@ def inspect_safetensors_header(lora_path):
             "strengthHint": "",
             "resolution": "",
             "steps": "",
+            "images": "",
             "baseModel": "",
             "triggers": "",
             "summary": "Solo archivos .safetensors soportan lectura rápida de header.",
@@ -152,7 +154,15 @@ def inspect_safetensors_header(lora_path):
 
         # 3. Resolución y Steps
         res = str(metadata.get("ss_resolution", "") or "").strip("() ")
-        steps = str(metadata.get("ss_max_train_steps") or metadata.get("ss_ steps") or metadata.get("ss_epoch") or "")
+        steps = str(metadata.get("ss_max_train_steps") or "")
+        if not steps:
+            try:
+                steps = str(json.loads(metadata.get("training_info", "{}")).get("step") or "")
+            except Exception:
+                pass
+        if not steps:
+            steps = str(metadata.get("ss_epoch") or "")
+        images = str(metadata.get("ss_num_train_images") or "")
 
         # 4. Trigger Words / Top Tags
         raw_triggers = ""
@@ -189,6 +199,7 @@ def inspect_safetensors_header(lora_path):
             "strengthHint": strength_hint,
             "resolution": res,
             "steps": steps,
+            "images": images,
             "baseModel": base_model_raw,
             "triggers": raw_triggers.strip(),
         }
@@ -208,6 +219,7 @@ def inspect_safetensors_header(lora_path):
             "strengthHint": "",
             "resolution": "",
             "steps": "",
+            "images": "",
             "baseModel": "",
             "triggers": "",
             "summary": f"Error reading metadata: {str(e)}",
